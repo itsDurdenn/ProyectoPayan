@@ -806,3 +806,83 @@ main p {
         grid-template-columns: 1fr;
     }
 }
+
+    .tabla-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    th, td {
+        border: 1px solid #c5ccd3;
+        padding: 9px 5px;
+    }
+
+    thead th {
+        background: #244b70;
+        color: white;
+        text-align: center;
+        height: 45px;
+    }
+
+    thead th:first-child {
+        text-align: left;
+        width: 60%;
+    }
+
+    td:first-child {
+        text-align: left;
+        width: 60%;
+    }
+
+    td:not(:first-child) {
+        text-align: center;
+        width: 10%;
+    }
+
+    .bloque {
+        background: #d8e8f6;
+        color: #244b70;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    tbody tr:nth-child(even):not(.bloque):not(.subtotal) {
+        background: #f5f6f7;
+    }
+
+    input[type="radio"] {
+        cursor: pointer;
+        accent-color: #244b70;
+    }
+
+    .subtotal {
+        background: #e8ebed;
+        font-weight: bold;
+    }
+
+    .total {
+        background: #eaf2fa;
+        color: #244b70;
+        font-weight: bold;
+        text-align: right;
+        padding: 12px;
+    }
+
+    .resultado {
+        font-size: 14px;
+        color: #244b70;
+        font-weight: bold;
+    }
+
+    @media print {
+        button {
+            display: none;
+        }
+    }

@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario de estado emocional</title>
+<link rel="stylesheet" href="css.css">
+
+</head>
+<body>
+
+<div class="tabla-container">
+
+<table id="cuestionario">
+
+<thead>
+<tr>
+    <th>Durante las últimas 2 semanas, ¿con qué frecuencia...</th>
+    <th>Nunca<br>(0)</th>
+    <th>Varios días<br>(1)</th>
+    <th>Más de la mitad<br>(2)</th>
+    <th>Casi todos<br>los días (3)</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr><td colspan="5" class="bloque">Bloque 1: Estado de ánimo y energía</td></tr>
+
+<tr>
+<td>1. Me he sentido con poca energía, cansado/a o fatigado/a sin un motivo físico claro.</td>
+<td><input type="radio" name="p1" value="0"></td>
+<td><input type="radio" name="p1" value="1"></td>
+<td><input type="radio" name="p1" value="2"></td>
+<td><input type="radio" name="p1" value="3"></td>
+</tr>
+
+<tr>
+<td>2. He sentido poco interés o placer al hacer las actividades que normalmente disfruto.</td>
+<td><input type="radio" name="p2" value="0"></td>
+<td><input type="radio" name="p2" value="1"></td>
+<td><input type="radio" name="p2" value="2"></td>
+<td><input type="radio" name="p2" value="3"></td>
+</tr>
+
+<tr>
+<td>3. Me he sentido desanimado/a, triste o con sensación de vacío.</td>
+<td><input type="radio" name="p3" value="0"></td>
+<td><input type="radio" name="p3" value="1"></td>
+<td><input type="radio" name="p3" value="2"></td>
+<td><input type="radio" name="p3" value="3"></td>
+</tr>
+
+<tr><td colspan="5" class="bloque">Bloque 2: Estrés y ansiedad</td></tr>
+
+<tr>
+<td>4. Me he sentido nervioso/a, ansioso/a o con los nervios de punta.</td>
+<td><input type="radio" name="p4" value="0"></td>
+<td><input type="radio" name="p4" value="1"></td>
+<td><input type="radio" name="p4" value="2"></td>
+<td><input type="radio" name="p4" value="3"></td>
+</tr>
+
+<tr>
+<td>5. No he podido dejar de preocuparme o controlar mis pensamientos negativos.</td>
+<td><input type="radio" name="p5" value="0"></td>
+<td><input type="radio" name="p5" value="1"></td>
+<td><input type="radio" name="p5" value="2"></td>
+<td><input type="radio" name="p5" value="3"></td>
+</tr>
+
+<tr>
+<td>6. Me he sentido abrumado/a por mis responsabilidades diarias (trabajo, estudios o familia).</td>
+<td><input type="radio" name="p6" value="0"></td>
+<td><input type="radio" name="p6" value="1"></td>
+<td><input type="radio" name="p6" value="2"></td>
+<td><input type="radio" name="p6" value="3"></td>
+</tr>
+
+<tr><td colspan="5" class="bloque">Bloque 3: Regulación emocional y entorno</td></tr>
+
+<tr>
+<td>7. Me he sentido irritable o me he enojado con facilidad por situaciones pequeñas.</td>
+<td><input type="radio" name="p7" value="0"></td>
+<td><input type="radio" name="p7" value="1"></td>
+<td><input type="radio" name="p7" value="2"></td>
+<td><input type="radio" name="p7" value="3"></td>
+</tr>
+
+<tr>
+<td>8. He tenido dificultad para concentrarme en mis tareas o tomar decisiones cotidianas.</td>
+<td><input type="radio" name="p8" value="0"></td>
+<td><input type="radio" name="p8" value="1"></td>
+<td><input type="radio" name="p8" value="2"></td>
+<td><input type="radio" name="p8" value="3"></td>
+</tr>
+
+<tr>
+<td>9. He tenido problemas para conciliar el sueño, mantenerlo o he dormido demasiado.</td>
+<td><input type="radio" name="p9" value="0"></td>
+<td><input type="radio" name="p9" value="1"></td>
+<td><input type="radio" name="p9" value="2"></td>
+<td><input type="radio" name="p9" value="3"></td>
+</tr>
+
+<tr>
+<td>10. Me he sentido aislado/a o con dificultad para pedir apoyo a las personas cercanas.</td>
+<td><input type="radio" name="p10" value="0"></td>
+<td><input type="radio" name="p10" value="1"></td>
+<td><input type="radio" name="p10" value="2"></td>
+<td><input type="radio" name="p10" value="3"></td>
+</tr>
+
+<tr class="subtotal">
+<td style="text-align:right;">Subtotal por columna:</td>
+<td id="sub0">0</td>
+<td id="sub1">0</td>
+<td id="sub2">0</td>
+<td id="sub3">0</td>
+</tr>
+
+<tr>
+<td colspan="5" class="total">
+PUNTAJE TOTAL (Suma de las 4 columnas, de 0 a 30 puntos):
+<span class="resultado" id="total">0</span>
+</td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+
+<br>
+
+<button onclick="calcular()">Calcular puntaje</button>
+<button onclick="window.print()">Imprimir cuestionario</button>
+<button onclick="limpiar()">Limpiar respuestas</button>
+
+<script>
+function calcular() {
+    let subtotales = [0, 0, 0, 0];
+
+    for (let i = 1; i <= 10; i++) {
+        let respuesta = document.querySelector(
+            'input[name="p' + i + '"]:checked'
+        );
+
+        if (respuesta) {
+            let valor = parseInt(respuesta.value);
+            subtotales[valor]++;
+        }
+    }
+
+    let total = 0;
+
+    subtotales.forEach((cantidad, valor) => {
+        document.getElementById("sub" + valor).textContent = cantidad;
+        total += cantidad * valor;
+    });
+
+    document.getElementById("total").textContent = total;
+}
+
+function limpiar() {
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+    });
+
+    calcular();
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.addEventListener("change", calcular);
+});
+
+calcular();
+</script>
+
+</body>
+</html>
