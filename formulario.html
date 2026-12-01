@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,32 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cuestionario de estado emocional</title>
 <link rel="stylesheet" href="style.css">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
 
 <body>
-
 <nav class="navegacion" aria-label="Menú principal">
-    <a class="navegacion__enlace" href="index.html">Inicio</a>
-    <a class="navegacion__enlace navegacion__enlace--activo" href="encuesta.html">Encuesta</a>
-    <a class="navegacion__enlace navegacion__enlace--activo" href="formulario.html">Formulario</a>
+    <a class="navegacion__enlace navegacion__enlace--activo" href="index.html">Inicio</a>
+    <a class="navegacion__enlace" href="encuesta.html">Encuesta</a>
+    <a class="navegacion__enlace" href="formulario.html">Formulario</a>
 </nav>
 
-<div class="table-responsive">
-    <table class="table table-striped table-bordered table-hover">
-    <thead class="table-primary">
+<main class="formulario-pagina">
+    <header class="formulario-encabezado">
+        <p class="etiqueta">Cuestionario de estado emocional</p>
+        <h1>¿Cómo te has sentido?</h1>
+        <p>Reflexiona sobre cómo te has sentido durante las últimas dos semanas. Elige una respuesta para cada afirmación.</p>
+    </header>
+
+    <div class="tabla-container">
+    <table class="formulario-tabla">
+    <thead>
     <tr>
         <th>Durante las últimas 2 semanas, ¿con qué frecuencia...</th>
-        <th class="bg-info">Nunca (0)</th>
-        <th class="bg-success">Varios dias (1)</th>
-        <th class="bg-warning">Mas de la mitad (2)</th>
-        <th class="bg-danger">Casi todos los dias (3)</th>
+        <th>Nunca (0)</th>
+        <th>Varios días (1)</th>
+        <th>Más de la mitad (2)</th>
+        <th>Casi todos los días (3)</th>
     </tr>
     </thead>
     <tbody>
         <!-- Fila 1 -->
     <tr>
-        <td class="bg-secondary">Bloque 1: Estado de ánimo y energía</td>
+        <td class="bloque" colspan="5">Bloque 1: Estado de ánimo y energía</td>
     </tr>
         <!-- Fila 2 -->
     <tr>
@@ -59,7 +63,7 @@
     </tr>
         <!-- Fila 5 -->
     <tr>
-        <td class="bg-secondary">Bloque 2: Estrés y ansiedad </td>
+        <td class="bloque" colspan="5">Bloque 2: Estrés y ansiedad</td>
     </tr>
         <!-- Fila 6 -->
     <tr>
@@ -87,7 +91,7 @@
     </tr>
         <!-- Fila 9 -->
     <tr>
-        <td class="bg-secondary">Bloque 3: Regulación emocional y entorno</td>
+        <td class="bloque" colspan="5">Bloque 3: Regulación emocional y entorno</td>
     </tr>
         <!-- Fila 10 -->
     <tr>
@@ -122,8 +126,8 @@
         <td><input class="form-check-input" type="radio" name="fila11" value="3"></td>
     </tr>
         <!-- Fila 14 -->
-    <tr>
-        <td class="bg-secondary">Subtotal por columna:</td>
+    <tr class="subtotal">
+        <td>Subtotal por columna:</td>
         <td>_____</td>
         <td>_____</td>
         <td>_____</td>
@@ -131,13 +135,16 @@
     </tr>
         <!-- Fila 15 -->
     <tr>
-        <td class="bg-dark text-light">PUNTAJE TOTAL:</td>
+        <td class="total" colspan="5">PUNTAJE TOTAL: 0</td>
     </tr>
     </tbody>
     </table>
 </div>
+</main>
 
 <script src="js.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<footer class="footer">
+    <p class="footer__texto">Emociones · Conoce, expresa y cuida lo que sientes</p>
+</footer>
 </body>
 </html>

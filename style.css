@@ -812,73 +812,106 @@ main p {
         overflow-x: auto;
     }
 
-    table {
+    .formulario-tabla {
         width: 100%;
-        min-width: 650px;
+        min-width: 760px;
         border-collapse: collapse;
-        font-size: 12px;
+        font-size: 1.5rem;
     }
 
-    th, td {
+    .formulario-tabla th,
+    .formulario-tabla td {
         border: 1px solid #c5ccd3;
-        padding: 9px 5px;
+        padding: 1.2rem 1rem;
     }
 
-    thead th {
-        background: #244b70;
-        color: white;
+    .formulario-tabla thead th {
+        background: #202027;
+        color: #fff;
+        font-family: var(--fuentePrincipal);
+        font-size: 1.8rem;
         text-align: center;
-        height: 45px;
     }
 
-    thead th:first-child {
+    .formulario-tabla thead th:first-child {
         text-align: left;
-        width: 60%;
+        width: 48%;
     }
 
-    td:first-child {
+    .formulario-tabla td:first-child {
         text-align: left;
-        width: 60%;
+        width: 48%;
     }
 
-    td:not(:first-child) {
+    .formulario-tabla td:not(:first-child) {
         text-align: center;
-        width: 10%;
+        width: 13%;
     }
 
-    .bloque {
-        background: #d8e8f6;
-        color: #244b70;
+    .formulario-tabla tbody tr:nth-child(even) {
+        background: #faf7fa;
+    }
+
+    .formulario-tabla .bloque {
+        background: #f8dafa;
+        color: #202027;
         font-weight: bold;
         text-align: left;
     }
 
-    tbody tr:nth-child(even):not(.bloque):not(.subtotal) {
-        background: #f5f6f7;
+    .formulario-tabla .subtotal {
+        background: #f1e7f0;
+        font-weight: bold;
     }
 
-    input[type="radio"] {
+    .formulario-tabla input[type="radio"] {
+        width: 1.7rem;
+        height: 1.7rem;
+        margin: 0;
+        appearance: auto;
+        background-image: none;
         cursor: pointer;
-        accent-color: #244b70;
+        accent-color: #a83d9b;
     }
 
-    .subtotal {
-        background: #e8ebed;
-        font-weight: bold;
-    }
-
-    .total {
-        background: #eaf2fa;
-        color: #244b70;
+    .formulario-tabla .total {
+        background: #202027;
+        color: #fff;
         font-weight: bold;
         text-align: right;
-        padding: 12px;
+        padding: 1.5rem;
     }
 
-    .resultado {
-        font-size: 14px;
-        color: #244b70;
-        font-weight: bold;
+    .formulario-pagina {
+        background: #f6b3ff;
+        max-width: 110rem;
+        margin: 0 auto;
+        padding: 5rem 2rem 8rem;
+    }
+
+    .formulario-encabezado {
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .formulario-encabezado h1 {
+        margin: 1rem 0;
+        color: #202027;
+        font-size: 6rem;
+    }
+
+    .formulario-encabezado p:not(.etiqueta) {
+        max-width: 72rem;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+
+    .formulario-pagina .tabla-container {
+        overflow-x: auto;
+        padding: 1.5rem;
+        border-radius: 2rem;
+        background: #fff;
+        box-shadow: 0 1rem 3rem rgba(79, 45, 72, .08);
     }
 
     @media print {
@@ -886,3 +919,17 @@ main p {
             display: none;
         }
     }
+
+@media (max-width: 600px) {
+    .formulario-pagina {
+        padding: 3.5rem 1.5rem 6rem;
+    }
+
+    .formulario-encabezado h1 {
+        font-size: 4.2rem;
+    }
+
+    .formulario-pagina .tabla-container {
+        padding: 1rem;
+    }
+}
